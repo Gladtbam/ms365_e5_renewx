@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/aspnet:3.1 AS ontology
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS ontology
 
 WORKDIR /renewx
 
@@ -11,7 +11,7 @@ COPY Microsoft365_E5_Renew_X.zip /renewx/Microsoft365_E5_Renew_X.zip
 RUN unzip Microsoft365_E5_Renew_X.zip -d /renewx \
     && rm -rf Microsoft365_E5_Renew_X.zip
 
-FROM mcr.microsoft.com/dotnet/aspnet:3.1
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 
 LABEL MAINTAINER="Gladtbam"
 

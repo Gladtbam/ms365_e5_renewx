@@ -6,20 +6,12 @@ services:
     environment:
       - TZ=Asia/Shanghai
     volumes:
-      - renewx-deploy:/renewx/Deploy/
       - renewx-appdata:/renewx/appdata/
     ports:
       - "1066:1066"
     restart: unless-stopped
 
 volumes:
-  renewx-deploy:
-    name: renewx-deploy
-    driver: local
-    driver_opts:
-      o: bind
-      type: none
-      device: /opt/renewx/Deploy #Deploy挂载路径，该路径必须存在且为绝对路径，自行修改
   renewx-appdata:
     name: renewx-appdata
     driver: local
